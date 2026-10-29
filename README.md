@@ -20,7 +20,7 @@ A high-performance RESTful API service that converts long URLs into manageable, 
 
 ## 📐 Engineering Highlights
 
-> **Note for Recruiters:** This project demonstrates my ability to build fast, scalable backend services. I specifically focused on designing an efficient MongoDB schema for rapid read operations (which are critical for redirection), handling potential hash collisions securely, and tracking basic observability metrics—core concepts for backend and Site Reliability Engineering (SRE) roles.
+> **This project demonstrates my ability to build fast, scalable backend services. I specifically focused on designing an efficient MongoDB schema for rapid read operations (which are critical for redirection), handling potential hash collisions securely, and tracking basic observability metrics core concepts for backend and Site Reliability Engineering (SRE) roles.**
 
 ## 💻 Local Installation
 
