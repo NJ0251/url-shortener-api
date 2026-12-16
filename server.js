@@ -1,22 +1,31 @@
-const express = require('express');
-const cors = require('cors');
 require('dotenv').config();
 
-const app = express();
-app.use(cors());
-app.use(express.json());
-
-// Placeholder endpoint for the URL shortener
-app.post('/api/shorten', (req, res) => {
-    res.json({ message: "URL Shortener endpoint is live!" });
-});
-
-// Health check endpoint
-app.get('/', (req, res) => {
-    res.send("API is running smoothly.");
-});
+const mongoose = require('mongoose');
+const createApp = require('./app');
+const Url = require('./models/Url');
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-}); 
+
+const app = createApp(Url);
+
+async function startServer() {
+  try {
+    if (!process.env.MONGODB_URI) {
+      throw new Error('MONGODB_URI is missing');
+    }
+
+    await mongoose.connect(process.env.MONGODB_URI);
+
+    console.log('MongoDB connected successfully');
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error('Failed to start server:', error.message);
+    process.exitCode = 1;
+  }
+}
+
+startServer();
